@@ -3,9 +3,9 @@ import type { ChatCompletionRequest, ChatMessage } from '../openai/types.js'
 export interface AntigravityChatRequest {
   model: string
   messages: ChatMessage[]
-  temperature?: number
-  topP?: number
-  maxTokens?: number
+  temperature?: number | undefined
+  topP?: number | undefined
+  maxTokens?: number | undefined
   stream: boolean
 }
 

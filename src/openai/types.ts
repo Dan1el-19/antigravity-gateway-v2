@@ -8,12 +8,12 @@ export interface ChatMessage {
 export interface ChatCompletionRequest {
   model: string
   messages: ChatMessage[]
-  temperature?: number
-  top_p?: number
-  max_tokens?: number
+  temperature?: number | undefined
+  top_p?: number | undefined
+  max_tokens?: number | undefined
   stream: boolean
-  tools?: unknown
-  tool_choice?: unknown
+  tools?: unknown | undefined
+  tool_choice?: unknown | undefined
 }
 
 export interface OpenAIModelList {
