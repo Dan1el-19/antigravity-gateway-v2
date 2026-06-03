@@ -20,7 +20,7 @@ export function start(config: AppConfig): void {
   })
 
   const server = serve({ fetch: app.fetch, hostname: config.host, port: config.port })
-  console.log(`antigravity-openai-proxy listening on http://${config.host}:${config.port}`)
+  console.log(`antigravity-gateway-v2 listening on http://${config.host}:${config.port}`)
 
   process.on('SIGINT', () => {
     server.close()

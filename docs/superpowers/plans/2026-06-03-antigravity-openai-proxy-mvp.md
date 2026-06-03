@@ -117,12 +117,12 @@ Use this exact content:
 
 ```json
 {
-  "name": "antigravity-openai-proxy",
+  "name": "antigravity-gateway-v2",
   "version": "0.1.0",
   "description": "Local OpenAI-compatible gateway for Google Antigravity CLI workflows.",
   "type": "module",
   "bin": {
-    "antigravity-openai-proxy": "./dist/cli/index.js"
+    "antigravity-gateway-v2": "./dist/cli/index.js"
   },
   "engines": {
     "node": ">=24"
@@ -1794,7 +1794,7 @@ export function start(config: AppConfig): void {
   })
 
   const server = serve({ fetch: app.fetch, hostname: config.host, port: config.port })
-  console.log(`antigravity-openai-proxy listening on http://${config.host}:${config.port}`)
+  console.log(`antigravity-gateway-v2 listening on http://${config.host}:${config.port}`)
 
   process.on('SIGINT', () => {
     server.close()
@@ -1820,7 +1820,7 @@ import { getVersion, printVersion } from './commands/version.js'
 
 const program = new Command()
 
-program.name('antigravity-openai-proxy').version(getVersion())
+program.name('antigravity-gateway-v2').version(getVersion())
 
 program
   .command('start')
@@ -2040,9 +2040,9 @@ Run:
 
 ```bash
 pnpm pack
-pnpm add -g ./antigravity-openai-proxy-*.tgz
-antigravity-openai-proxy version
-antigravity-openai-proxy doctor
+pnpm add -g ./antigravity-gateway-v2-*.tgz
+antigravity-gateway-v2 version
+antigravity-gateway-v2 doctor
 ```
 
 ## Publish
@@ -2052,7 +2052,7 @@ Publish only after package contents, CLI execution, and docs are verified.
 - [ ] **Step 6: Create `README.md`**
 
 ```md
-# antigravity-openai-proxy
+# antigravity-gateway-v2
 
 Local OpenAI-compatible gateway for Google Antigravity CLI workflows.
 
@@ -2063,14 +2063,14 @@ MVP uses a mock Antigravity adapter only. The real `agy` adapter is blocked unti
 ## Install
 
 ```bash
-pnpm add -g antigravity-openai-proxy
-antigravity-openai-proxy start --api-key local-dev-key
+pnpm add -g antigravity-gateway-v2
+antigravity-gateway-v2 start --api-key local-dev-key
 ```
 
 Or:
 
 ```bash
-pnpm dlx antigravity-openai-proxy start --api-key local-dev-key
+pnpm dlx antigravity-gateway-v2 start --api-key local-dev-key
 ```
 
 ## Development
@@ -2199,7 +2199,7 @@ Type consistency:
 
 ---
 
-Plan complete and saved to `docs/superpowers/plans/2026-06-03-antigravity-openai-proxy-mvp.md`. Two execution options:
+Plan complete and saved to `docs/superpowers/plans/2026-06-03-antigravity-gateway-v2-mvp.md`. Two execution options:
 
 1. Subagent-Driven (recommended) - dispatch a fresh subagent per task, review between tasks, fast iteration.
 

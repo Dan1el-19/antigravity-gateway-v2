@@ -15,9 +15,9 @@ Run:
 
 ```bash
 pnpm pack
-pnpm add -g ./antigravity-openai-proxy-*.tgz
-antigravity-openai-proxy version
-antigravity-openai-proxy doctor
+pnpm add -g ./antigravity-gateway-v2-*.tgz
+antigravity-gateway-v2 version
+antigravity-gateway-v2 doctor
 ```
 
 ## Publish

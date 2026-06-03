@@ -1,4 +1,4 @@
-# antigravity-openai-proxy
+# antigravity-gateway-v2
 
 Local OpenAI-compatible gateway for Google Antigravity CLI workflows.
 
@@ -9,14 +9,14 @@ MVP uses a mock Antigravity adapter only. The real `agy` adapter is blocked unti
 ## Install
 
 ```bash
-pnpm add -g antigravity-openai-proxy
-antigravity-openai-proxy start --api-key local-dev-key
+pnpm add -g antigravity-gateway-v2
+antigravity-gateway-v2 start --api-key local-dev-key
 ```
 
 Or:
 
 ```bash
-pnpm dlx antigravity-openai-proxy start --api-key local-dev-key
+pnpm dlx antigravity-gateway-v2 start --api-key local-dev-key
 ```
 
 ## Development

@@ -1,10 +1,10 @@
 {
-  "name": "antigravity-openai-proxy",
+  "name": "antigravity-gateway-v2",
   "version": "0.1.0",
   "description": "Local OpenAI-compatible gateway for Google Antigravity CLI workflows.",
   "type": "module",
   "bin": {
-    "antigravity-openai-proxy": "./dist/cli/index.js"
+    "antigravity-gateway-v2": "./dist/cli/index.js"
   },
   "engines": {
     "node": ">=24"

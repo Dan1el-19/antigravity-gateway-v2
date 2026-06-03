@@ -7,7 +7,7 @@ import { getVersion, printVersion } from './commands/version.js'
 
 const program = new Command()
 
-program.name('antigravity-openai-proxy').version(getVersion())
+program.name('antigravity-gateway-v2').version(getVersion())
 
 program
   .command('start')
