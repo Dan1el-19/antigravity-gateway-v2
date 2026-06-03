@@ -1,5 +1,7 @@
 # antigravity-gateway-v2
 
+> ⚠️ **DISCLAIMER: This repository is currently under construction and DOES NOT work yet. It is in an early MVP phase and only contains mock implementations.**
+
 Local OpenAI-compatible gateway for Google Antigravity CLI workflows.
 
 ## Status
