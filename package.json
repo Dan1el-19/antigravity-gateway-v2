@@ -1,0 +1,46 @@
+{
+  "name": "antigravity-openai-proxy",
+  "version": "0.1.0",
+  "description": "Local OpenAI-compatible gateway for Google Antigravity CLI workflows.",
+  "type": "module",
+  "bin": {
+    "antigravity-openai-proxy": "./dist/cli/index.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "tsx src/cli/index.ts start --api-key local-dev-key",
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "@hono/node-server": "latest",
+    "commander": "latest",
+    "hono": "latest",
+    "pino": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "tsx": "latest",
+    "tsup": "latest",
+    "typescript": "latest",
+    "vitest": "latest"
+  },
+  "keywords": [
+    "openai",
+    "antigravity",
+    "hono",
+    "proxy",
+    "gateway"
+  ],
+  "license": "MIT"
+}
