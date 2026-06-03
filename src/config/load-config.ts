@@ -21,7 +21,7 @@ export interface LoadConfigInput {
 export interface AppConfig {
   host: string
   port: number
-  proxyApiKey?: string
+  proxyApiKey?: string | undefined
   defaultModel: string
   agyConfigDir: string
   logLevel: LogLevel
