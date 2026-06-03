@@ -7,6 +7,7 @@ import { installErrorHandler } from './middleware/errors.js'
 import { registerHealthRoute } from './routes/health.js'
 import { registerModelsRoute } from './routes/models.js'
 import { registerDebugRoute } from './routes/debug.js'
+import { registerChatCompletionsRoute } from './routes/chat-completions.js'
 
 export interface CreateServerOptions {
   proxyApiKey?: string
@@ -29,6 +30,13 @@ export function createServer(options: CreateServerOptions): Hono {
   app.use('/debug/*', authMiddleware(options.proxyApiKey))
   registerModelsRoute(app, options.modelRegistry)
   registerDebugRoute(app, options.modelRegistry)
+  registerChatCompletionsRoute({
+    app,
+    modelRegistry: options.modelRegistry,
+    antigravityClient: options.antigravityClient,
+    requestTimeoutMs: options.requestTimeoutMs,
+    maxConcurrentRequests: options.maxConcurrentRequests,
+  })
 
   return app
 }
