@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 import { Command } from 'commander'
 import { loadConfig } from '../config/load-config.js'
 import { start } from './commands/start.js'
@@ -12,12 +11,12 @@ program.name('antigravity-openai-proxy').version(getVersion())
 
 program
   .command('start')
-  .option('--host <host>')
-  .option('--port <port>', undefined, (value) => Number(value))
-  .option('--api-key <apiKey>')
-  .option('--default-model <defaultModel>')
-  .option('--log-level <logLevel>')
-  .option('--config-dir <configDir>')
+  .option('--host <host>', 'Host to bind to')
+  .option('--port <port>', 'Port to listen on', (value: string) => Number(value))
+  .option('--api-key <apiKey>', 'Admin API key')
+  .option('--default-model <defaultModel>', 'Default model to use')
+  .option('--log-level <logLevel>', 'Log level (debug, info, warn, error)')
+  .option('--config-dir <configDir>', 'Config directory path')
   .action((flags) => {
     start(loadConfig({ env: process.env, flags }))
   })
